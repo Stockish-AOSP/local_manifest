@@ -19,10 +19,6 @@
   <project path="device/xiaomi/sepolicy" name="device_xiaomi_sepolicy" remote="stockish" revision="16" groups="device" />
   <project path="device/qcom/sepolicy_vndr/sm6225" name="android_device_qcom_sepolicy_vndr_sm6225" remote="stockish" revision="lineage-24.0" groups="device" />
   <project path="hardware/qcom-caf/sm6225" name="hardware_qcom-caf_sm6225" remote="stockish" revision="17" groups="device" />
-  <project path="hardware/dolby" name="android_hardware_dolby" remote="stockish" revision="lunaris" groups="device" />
-  <project path="packages/apps/LunarisDolby" name="android_packages_apps_LunarisDolby" remote="stockish" revision="16.0" groups="device" />
-  <project path="packages/apps/KProfiles" name="android_packages_apps_KProfiles" remote="stockish" revision="axion" groups="device" />
-  <project path="vendor/lineage-priv/keys" name="android_vendor_lineage-priv_keys" remote="stockish" revision="lineage-23.2" groups="vendor" />
   <project path="device/lineage/sepolicy" name="android_device_lineage_sepolicy" remote="stockish" revision="lineage-24.0" groups="device" />
   <project path="hardware/lineage/interfaces" name="android_hardware_lineage_interfaces" remote="stockish" revision="lineage-24.0" groups="device" />
   <project path="vendor/qcom/opensource/healthd-ext" name="android_vendor_qcom_opensource_healthd-ext" remote="stockish" revision="lineage-24.0" groups="vendor" />
