@@ -67,7 +67,24 @@ vendor blobs reference them: `device/lineage/sepolicy`,
 `hardware/qcom-caf/bootctrl`, `hardware/google/pixel`,
 `packages/resources/devicesettings`. `vendor/lineage` is **not** in the manifest.
 
+## Lean manifest
+
+`default.xml` is stripped to **918 projects** (down from 1109 in the full AOSP 17
+manifest). Removed from the AOSP base: CTS/VTS/test suites, `tools/*`,
+`development` / `developers/*`, `kernel/*` prebuilts and tests, AOSP `device/*`
+other than `device/common` and `device/sample` (`apns-conf.xml`), unrelated
+vendor HALs (Broadcom/NXP/ST/Samsung/Synaptics/TI/emulator), Car/TV/Go apps,
+emulator prebuilts and `sdk`. Optional add-ons (Dolby, LunarisDolby, KProfiles,
+Lineage priv keys, Lineage-only RROs) were also removed from the manifest and
+from `device/xiaomi/tapas/device.mk`.
+
+Core AOSP platform, `packages/modules/*` APEXes, `prebuilts/module_sdk/*`,
+`prebuilts/vndk/*`, `prebuilts/clang/*`, and everything referenced by the
+`stockish_tapas` product chain is retained. If a build reports a missing module,
+re-add that single project to `.repo/local_manifests/` rather than restoring the
+full manifest.
+
 ## Repos
 
-All non-AOSP repos are forked under https://github.com/Stockish-AOSP with the
+All 16 non-AOSP repos are forked under https://github.com/Stockish-AOSP with the
 revision pinned in `default.xml` / `local_manifest.xml`.
