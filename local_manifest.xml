@@ -1,73 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Stockish-AOSP local manifest for AOSP android-17.0.0_r2 (tapas / topaz) -->
 <manifest>
+  <remote name="stockish" fetch="https://github.com/Stockish-AOSP" />
 
-<remote name="tnf" fetch="https://github.com/topnotchfreaks" />
-<remote name="grim" fetch="https://github.com/belowzeroiq" />
-<remote name="github" fetch="https://github.com/" />
-<remote name="tapas-playground-gitlab" fetch="https://gitlab.com/Masood-J" />
-    
-<!-- Device Sources -->
-<project name="android_device_xiaomi_tapas" path="device/xiaomi/tapas" remote="grim" revision="17" />
-<project name="proprietary_vendor_xiaomi_tapas" path="vendor/xiaomi/tapas" remote="grim" revision="17" />
-<project name="android_device_xiaomi_tapas-kernel" path="device/xiaomi/tapas-kernel" remote="tnf" revision="16-newfw" />
-
-
-<!-- LOS Hardware Stuff -->
-<project name="android_hardware_xiaomi" path="hardware/xiaomi" remote="grim" revision="seventeen-qpr2" />
-<remove-project path="hardware/qcom-caf/common" />
-<project path="hardware/qcom-caf/common" name="hardware_qcom-caf_common" groups="qcom" remote="tnf" revision="16" >
-    <!-- add guard for AOSP hardware/qcom dir -->
-    <linkfile src="os_pickup_aosp.mk" dest="hardware/qcom/Android.mk" />
-    <!-- add guards for CAF repositories -->
-    <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
-    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/msm8953/Android.bp" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/msm8953/Android.mk" />
-    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/msm8996/Android.bp" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/msm8996/Android.mk" />
-    <linkfile src="os_pickup.bp" dest="hardware/qcom-caf/msm8998/Android.bp" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/msm8998/Android.mk" />
-    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sdm660/Android.bp" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sdm660/Android.mk" />
-    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sdm845/Android.bp" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sdm845/Android.mk" />
-    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8150/Android.bp" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8150/Android.mk" />
-    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8250/Android.bp" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8250/Android.mk" />
-    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8350/Android.bp" />
-    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8450/audio/Android.mk" />
-    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450/Android.bp" />
-    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8450-6.6/audio/Android.mk" />
-    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8450-6.6//Android.bp" />
-    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8550/audio/Android.mk" />
-    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8550/Android.bp" />
-    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm8650/audio/Android.mk" />
-    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8650/Android.bp" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8650/Android.mk" />
-    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8750/Android.bp" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8750/Android.mk" />
-    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm8850/Android.bp" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm8850/Android.mk" />
-    <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm6225/audio/Android.mk" />
-    <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm6225/Android.bp" />
-    <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm6225/Android.mk" />
-  </project>
-
-<!-- SE-Policy Stuff -->
-<project name="device_xiaomi_sepolicy" path="device/xiaomi/sepolicy" remote="tnf" revision="16" />
-<project name="android_device_qcom_sepolicy_vndr_sm6225" path="device/qcom/sepolicy_vndr/sm6225" remote="tnf" revision="lineage-24.0" />
-
-<!-- HALS -->
-<project path="hardware/qcom-caf/sm6225" name="hardware_qcom-caf_sm6225" remote="grim" revision="17" />
-
-<!-- Dolby & MiCam -->
-<project path="hardware/dolby" name="android_hardware_dolby" remote="tnf" revision="lunaris" />
-<project path="packages/apps/LunarisDolby" name="android_packages_apps_LunarisDolby" remote="tnf" revision="16.0" />
-
-<!-- Add-on -->
-<project path="packages/apps/KProfiles" name="AxionAOSP-devices/android_packages_apps_KProfiles" remote="github" revision="axion" />
-
-<!-- Lineage Priv Keys -->
-<project name="android_vendor_lineage-priv_keys" path="vendor/lineage-priv/keys" remote="tnf" revision="lineage-23.2" />
-    
+  <project path="device/xiaomi/tapas" name="android_device_xiaomi_tapas" remote="stockish" revision="17" groups="device" />
+  <project path="vendor/xiaomi/tapas" name="proprietary_vendor_xiaomi_tapas" remote="stockish" revision="17" groups="vendor" />
+  <project path="device/xiaomi/tapas-kernel" name="android_device_xiaomi_tapas-kernel" remote="stockish" revision="16-newfw" groups="device" />
+  <project path="hardware/xiaomi" name="android_hardware_xiaomi" remote="stockish" revision="seventeen-qpr2" groups="device" />
+  <project path="hardware/qcom-caf/common" name="hardware_qcom-caf_common" groups="qcom" remote="stockish" revision="16" >
+      <!-- add guard for AOSP hardware/qcom dir -->
+      <linkfile src="os_pickup_aosp.mk" dest="hardware/qcom/Android.mk" />
+      <!-- add guards for CAF repositories -->
+      <linkfile src="os_pickup_sepolicy_vndr.mk" dest="device/qcom/sepolicy_vndr/SEPolicy.mk" />
+      <linkfile src="os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm6225/audio/Android.mk" />
+      <linkfile src="os_pickup_qssi.bp" dest="hardware/qcom-caf/sm6225/Android.bp" />
+      <linkfile src="os_pickup.mk" dest="hardware/qcom-caf/sm6225/Android.mk" />
+    </project>
+  <project path="device/xiaomi/sepolicy" name="device_xiaomi_sepolicy" remote="stockish" revision="16" groups="device" />
+  <project path="device/qcom/sepolicy_vndr/sm6225" name="android_device_qcom_sepolicy_vndr_sm6225" remote="stockish" revision="lineage-24.0" groups="device" />
+  <project path="hardware/qcom-caf/sm6225" name="hardware_qcom-caf_sm6225" remote="stockish" revision="17" groups="device" />
+  <project path="hardware/dolby" name="android_hardware_dolby" remote="stockish" revision="lunaris" groups="device" />
+  <project path="packages/apps/LunarisDolby" name="android_packages_apps_LunarisDolby" remote="stockish" revision="16.0" groups="device" />
+  <project path="packages/apps/KProfiles" name="android_packages_apps_KProfiles" remote="stockish" revision="axion" groups="device" />
+  <project path="vendor/lineage-priv/keys" name="android_vendor_lineage-priv_keys" remote="stockish" revision="lineage-23.2" groups="vendor" />
+  <project path="device/lineage/sepolicy" name="android_device_lineage_sepolicy" remote="stockish" revision="lineage-24.0" groups="device" />
+  <project path="hardware/lineage/interfaces" name="android_hardware_lineage_interfaces" remote="stockish" revision="lineage-24.0" groups="device" />
+  <project path="vendor/qcom/opensource/healthd-ext" name="android_vendor_qcom_opensource_healthd-ext" remote="stockish" revision="lineage-24.0" groups="vendor" />
+  <project path="vendor/qcom/opensource/usb" name="android_vendor_qcom_opensource_usb" remote="stockish" revision="lineage-24.0" groups="vendor" />
+  <project path="vendor/qcom/opensource/vibrator" name="android_vendor_qcom_opensource_vibrator" remote="stockish" revision="lineage-24.0" groups="vendor" />
+  <project path="hardware/qcom-caf/bootctrl" name="android_hardware_qcom_bootctrl" remote="stockish" revision="lineage-24.0-caf" groups="device" />
+  <project path="packages/resources/devicesettings" name="android_packages_resources_devicesettings" remote="stockish" revision="lineage-24.0" groups="device" />
+  <project path="hardware/google/pixel" name="android_hardware_google_pixel" remote="stockish" revision="lineage-24.0" groups="device" />
 </manifest>
